@@ -1,13 +1,26 @@
 import Link from "next/link";
-import { ArrowUpRight, Armchair, Monitor, Sun } from "lucide-react";
+import {
+  ArrowUpRight,
+  Armchair,
+  ChevronLeft,
+  Monitor,
+  Sun,
+} from "lucide-react";
 
-export function Brand({ href = "#home" }: { href?: string }) {
+export function Brand({
+  href = "#home",
+  back = false,
+}: {
+  href?: string;
+  back?: boolean;
+}) {
   return (
     <Link
       href={href}
-      aria-label="VYRA home"
+      aria-label={back ? "Back to VYRA home" : "VYRA home"}
       className="flex items-center gap-2 text-2xl font-bold tracking-[.16em]"
     >
+      {back && <ChevronLeft size={18} aria-hidden="true" />}
       <svg
         aria-hidden="true"
         width="34"

@@ -30,21 +30,21 @@ On a clean checkout, generate Next.js route types before standalone TypeScript c
 1. Open `/cinema`. Check the Solar Eclipse screening, rows A–J and the aisle between seats 8 and 9. At phone width, scroll the map sideways and check row labels stay visible.
 2. Select A1 and E6. Expect two tickets totaling 210,000 ₫. Clicking occupied A3 must leave that total unchanged.
 3. Tab into the map. Test arrows, Home, End, Space and Enter. Verify that occupied seats are announced and cannot be toggled.
-4. Choose **Full view**, switch to **Overview** in the seat menu and return to **Seat map**. Check that the IDs and total persist. Remove A1 from the summary, then deselect E6 on the map. Expect zero tickets.
+4. Choose A1 in the ticket list. Expand the preview, switch to **Overview**, select E6 and return with **Seat map** or Escape. Check that the IDs and total persist. Remove A1 from the summary, then deselect E6 on the map. Expect zero tickets.
 
 ## Seat POV smoke check
 
-1. Select A1. Verify the inline preview shows a close, oblique view from the left. Choose **View from A1** and verify the expanded view retains the same position.
+1. Select A1. Verify the inline preview shows a close, oblique view from the left. Use the expand icon and verify the expanded view retains the same position.
 2. Drag or use arrows to turn in place. Verify **Reset view** faces the screen. Wheel input should not move the camera while seated.
-3. Return to the map and add J16. Expect a higher rear-right viewpoint with seats ahead. Switch between A1 and J16 using the menu. Verify prices remain unchanged.
-4. Check rapid seat switches, reduced motion, portrait resizing, and return from overview. Deselect the active seat to check fallback, then remove the last seat and verify the preview disappears.
+3. Return to the map and add J16. Expect a higher rear-right viewpoint with seats ahead. Switch between A1 and J16 using the viewpoint buttons. Verify prices remain unchanged.
+4. Check rapid seat switches, reduced motion, portrait resizing, and return from overview. Deselect the active seat to check fallback, then remove the last seat and verify the overview returns.
 
 ## Cinema smoke check
 
-1. Open **Enter Cinema 3D** from the landing page and choose **3D overview**. Check the loading indicator, eclipse screen, tiered rows and central aisle. Resize between landscape and portrait.
+1. Open **Enter Cinema 3D** from the landing page and expand the overview. Check the loading indicator, eclipse screen, tiered rows and central aisle. Resize between landscape and portrait.
 2. Drag, scroll and right-drag to test rotation, zoom and pan. Try a one-finger drag, pinch and two-finger pan on a touch device. Check the camera stays inside the room.
 3. Tab to the scene and use arrows, W/A/S/D and plus/minus. Activate **Reset view** after moving. Verify the centered rear view returns.
-4. Exit and re-enter the cinema. Check for console errors and stale controls. Where possible, test without WebGL 2 and verify recovery options include the 2D preview.
+4. Exit and re-enter the cinema. Check for console errors and stale controls. Where possible, test without WebGL 2 and verify the seat map still works and **Retry 3D** preserves the selection.
 
 ## Review and handoff
 

@@ -16,8 +16,8 @@ The navigation link to `#cinema` retains the 2D preview. Enter Cinema 3D links o
 
 ## Cinema rendering
 
-- [Cinema page](../src/app/cinema/page.tsx) owns route metadata, branding and exit navigation.
-- [CinemaExperience](../src/app/cinema/CinemaExperience.tsx) loads the canvas with server rendering disabled. Its error boundary offers a reload and a link to the 2D preview if initialization, asset loading or rendering fails. Context loss uses the same fallback.
+- [Cinema page](../src/app/cinema/page.tsx) owns route metadata. The session header links back to the home page.
+- [CinemaExperience](../src/app/cinema/CinemaExperience.tsx) loads the canvas with server rendering disabled. Its error boundary offers an in-place retry that preserves the seat map and selection if initialization, asset loading or rendering fails. Context loss uses the same fallback.
 - [CinemaCanvas](../src/app/cinema/CinemaCanvas.tsx) coordinates readiness, keyboard input and reset. React Three Fiber renders on demand with pixel ratio capped at 1.5. The loading overlay stays visible while the scene texture resolves.
 - [Scene components](../src/app/cinema/components) separate the room, screen, lighting, instanced seats, camera controls and HTML overlay. Drei OrbitControls and the room camera bounds apply only in overview mode. Portrait layouts widen the vertical field of view.
 
@@ -33,12 +33,12 @@ The [movie and screening fixtures](../src/app/cinema/data/movies.ts) define fixe
 
 The [selection reducer](../src/app/cinema/lib/selection.ts) stores the screening ID, ordered selected IDs and preview ID. Adding a seat makes it the preview. Removing the preview chooses the most recently selected remaining seat, or null for overview. Changing screenings clears selection. [Ticket calculations](../src/app/cinema/lib/booking.ts) count only seats with selected status.
 
-[CinemaSession](../src/app/cinema/CinemaSession.tsx) owns the [selection hook](../src/app/cinema/hooks/useSeatSelection.ts) above both views. The default view combines the screening selector, [2D seat map](../src/app/cinema/components/SeatMap.tsx) and [ticket summary](../src/app/cinema/components/BookingSummary.tsx). The map uses native buttons, a single Tab stop and [keyboard navigation](../src/app/cinema/lib/navigation.ts) in row order. Occupied seats remain discoverable with arrow keys.
+[CinemaSession](../src/app/cinema/CinemaSession.tsx) owns the [selection hook](../src/app/cinema/hooks/useSeatSelection.ts) above both views. The default view combines screening details (a selector only for multiple screenings), [2D seat map](../src/app/cinema/components/SeatMap.tsx) and [ticket summary](../src/app/cinema/components/BookingSummary.tsx). The map uses native buttons, a single Tab stop and [keyboard navigation](../src/app/cinema/lib/navigation.ts) in row order. Occupied seats remain discoverable with arrow keys.
 
 ## Seat viewpoints
 
-The first selection mounts one live Canvas beside the map. Expanding it resizes the same Canvas. The seat menu changes the active preview without changing the tickets. With no selection the map releases the Canvas and the overview is still available. Reloading starts a new session.
+[LiveView](../src/app/cinema/components/LiveView.tsx) keeps a single Canvas mounted in overview when no seat is selected. It sits beside the map on desktop and above it on narrow screens. Ticket rows switch the active viewpoint when multiple seats are selected. Expanding resizes the Canvas and makes the rest of the session inert. The expanded toolbar switches between seats and overview without changing the tickets. Exit with Seat map or Escape. Reloading starts a new session.
 
 [Camera calculations](../src/app/cinema/lib/camera.ts) place the eye at the seat X, 1.18 m above its tier and 0.09 m toward the screen from its Z anchor. Initial yaw and pitch aim at the screen center. For a given viewport all seats share the same field of view, preserving the effect of distance.
 
-[CameraRig](../src/app/cinema/components/CameraRig.tsx) disables orbit input while seated or moving. Drag and keyboard input change yaw and pitch only. The initial preview opens directly at its seat. Subsequent transitions interpolate from the current pose, lifting above backrests, and request frames only while moving. Reduced motion switches viewpoints immediately.
+[CameraRig](../src/app/cinema/components/CameraRig.tsx) disables orbit input while seated or moving. Drag and keyboard input change yaw and pitch only. Viewpoint transitions interpolate from the current pose, lifting above backrests, and request frames only while moving. Reduced motion switches viewpoints immediately.

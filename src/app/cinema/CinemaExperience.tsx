@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import type { ScreeningSeat } from "./lib/seats";
 import { Component } from "react";
 import { LoadingScene } from "./components/CinemaOverlay";
-import Link from "next/link";
 
 const CinemaCanvas = dynamic(() => import("./CinemaCanvas"), {
   ssr: false,
@@ -25,22 +24,18 @@ export class CinemaExperience extends Component<
       return (
         <div
           role="alert"
-          className="grid h-full place-content-center gap-5 px-6 text-center"
+          className="flex h-full flex-col items-center justify-center gap-2 px-3 pt-12 text-center text-sm"
         >
-          <h2 className="text-3xl tracking-tight">The cinema couldn’t load</h2>
-          <p className="max-w-sm text-zinc-300">
-            Check your connection and make sure WebGL 2 and hardware
-            acceleration are available in your browser.
+          <h2 className="font-semibold">3D view unavailable</h2>
+          <p className="text-xs text-zinc-300">
+            Check your connection and WebGL 2 support.
           </p>
-          <div className="flex items-center justify-center gap-5 text-sm">
-            <button
-              className="min-h-11 cursor-pointer rounded-full bg-flame px-5 font-semibold text-black hover:bg-orange-300"
-              onClick={() => window.location.reload()}
-            >
-              Try again
-            </button>
-            <Link href="/#cinema">View 2D preview</Link>
-          </div>
+          <button
+            className="min-h-11 cursor-pointer rounded-full bg-flame px-5 font-semibold text-black hover:bg-orange-300"
+            onClick={() => this.setState({ failed: false })}
+          >
+            Retry 3D
+          </button>
         </div>
       );
     }

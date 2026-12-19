@@ -10,10 +10,11 @@ import styles from "./SeatMap.module.css";
 
 type SeatMapProps = {
   seats: readonly ScreeningSeat[];
+  previewId?: string;
   onToggle: (seatId: string) => void;
 };
 
-export function SeatMap({ seats, onToggle }: SeatMapProps) {
+export function SeatMap({ seats, onToggle, previewId }: SeatMapProps) {
   const [active, setActive] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const { columns } = seating;
@@ -27,10 +28,7 @@ export function SeatMap({ seats, onToggle }: SeatMapProps) {
   }
 
   return (
-    <section
-      aria-label="Seat map"
-      className="min-w-0 lg:col-start-1 lg:row-start-1 lg:row-span-2"
-    >
+    <section aria-label="Seat map" className="min-w-0">
       <div className={styles.screen}>
         <svg viewBox="0 0 640 40" preserveAspectRatio="none" aria-hidden="true">
           <path
@@ -77,6 +75,7 @@ export function SeatMap({ seats, onToggle }: SeatMapProps) {
                     type="button"
                     aria-label={description}
                     aria-pressed={selected}
+                    aria-current={seat.id === previewId || undefined}
                     aria-disabled={occupied}
                     tabIndex={active === index ? 0 : -1}
                     onFocus={() => setActive(index)}
@@ -95,10 +94,18 @@ export function SeatMap({ seats, onToggle }: SeatMapProps) {
                     >
                       {occupied ? (
                         <X size={14} aria-hidden="true" />
-                      ) : selected ? (
-                        <Check size={16} strokeWidth={3} aria-hidden="true" />
                       ) : (
-                        seat.number
+                        <>
+                          {seat.number}
+                          {selected && (
+                            <Check
+                              className={styles.tick}
+                              size={13}
+                              strokeWidth={3}
+                              aria-hidden="true"
+                            />
+                          )}
+                        </>
                       )}
                     </span>
                   </button>

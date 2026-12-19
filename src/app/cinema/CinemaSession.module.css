@@ -1,0 +1,238 @@
+.session {
+  min-height: 100svh;
+  background: radial-gradient(
+    ellipse 40% 55% at 85% 16%,
+    #f5753510,
+    transparent
+  );
+}
+.masthead,
+.layout {
+  width: min(92%, 1312px);
+  margin-inline: auto;
+}
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  padding-block: 18px;
+}
+.masthead > a {
+  min-height: 44px;
+  border-right: 1px solid #ffffff24;
+  padding-right: clamp(24px, 4vw, 72px);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(344px, 34%);
+  align-items: start;
+  gap: clamp(32px, 5vw, 82px);
+  padding-block: clamp(28px, 4vw, 64px);
+}
+.map,
+.sidebar,
+.preview {
+  min-width: 0;
+}
+.sidebar {
+  position: sticky;
+  top: 20px;
+  z-index: 2;
+  border-radius: 24px;
+  background: #131419;
+  box-shadow:
+    0 0 0 1px #ffffff1c,
+    0 24px 60px #0004;
+}
+.preview {
+  aspect-ratio: 16/10;
+}
+.viewport,
+.immersive {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #08090d;
+  border-radius: 24px 24px 0 0;
+}
+.immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  border-radius: 0;
+}
+:global(body):has(.immersive) {
+  overflow: hidden;
+}
+.toolbar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 32px;
+  background: linear-gradient(#000a, transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+.live,
+.expand,
+.choices {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ffffff29;
+  border-radius: 32px;
+  background: #0b0b10bd;
+  backdrop-filter: blur(16px);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.live {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+.live span {
+  width: 7px;
+  height: 7px;
+  background: var(--color-flame);
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ff7040cc;
+}
+.expand,
+.choices {
+  pointer-events: auto;
+}
+.expand,
+.choices button {
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 32px;
+  transition: background-color 150ms;
+}
+.expand {
+  justify-content: center;
+}
+.expand:hover,
+.choices button:hover {
+  background-color: #393940;
+}
+.immersive .toolbar {
+  flex-direction: row;
+  padding: clamp(12px, 3vw, 36px) clamp(12px, 3vw, 40px) 52px;
+}
+.immersive .expand {
+  flex-shrink: 0;
+}
+.immersive .expand,
+.choices button {
+  padding-inline: 16px;
+}
+.choices {
+  overflow-x: auto;
+  padding: 3px;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #777 transparent;
+}
+.choices button:focus-visible {
+  outline-offset: -3px;
+}
+.choices button[aria-pressed="true"] {
+  color: #1d0e05;
+  background: var(--color-flame);
+  font-weight: 600;
+}
+.mobileTotal {
+  display: none;
+}
+@media (width >= 64rem) and (height < 50rem) {
+  .masthead {
+    padding-block: 12px;
+  }
+  .layout {
+    padding-block: 24px;
+  }
+}
+@media (width < 64rem) {
+  .layout {
+    --viewer-height: clamp(164px, 25svh, 272px);
+    --total-height: 40px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 16px 32px;
+  }
+  .sidebar {
+    display: contents;
+  }
+  .preview {
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    aspect-ratio: auto;
+    /* Reserve the same space while the viewer is fixed over the map. */
+    height: calc(var(--viewer-height) + var(--total-height));
+    background: #131419;
+    border-radius: 18px;
+    box-shadow:
+      0 0 0 1px #ffffff1c,
+      0 8px 24px #0009;
+  }
+  .viewport {
+    height: var(--viewer-height);
+    border-radius: 18px 18px 0 0;
+  }
+  .tickets {
+    border: 1px solid #ffffff1c;
+    background: #131419;
+    border-radius: 18px;
+    min-width: 0;
+  }
+  .mobileTotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: var(--total-height);
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+  .mobileTotal strong {
+    color: var(--color-flame);
+  }
+}
+@media (width < 54rem) {
+  .masthead {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    padding-block: 14px;
+  }
+  .masthead > a {
+    padding-right: 14px;
+    font-size: 18px;
+  }
+  .masthead section {
+    display: contents;
+  }
+  .masthead section > :last-child {
+    grid-column: 1/-1;
+    justify-content: space-between;
+  }
+}
+@media (width < 27rem) {
+  .masthead > a {
+    font-size: 0;
+    gap: 4px;
+  }
+}
+@media (width < 64rem) and (height < 32rem) {
+  .preview {
+    position: static;
+  }
+}

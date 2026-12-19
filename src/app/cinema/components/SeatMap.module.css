@@ -31,7 +31,7 @@
 .row {
   display: flex;
   align-items: center;
-  min-width: 626px;
+  min-width: 540px;
   max-width: 810px;
   margin-inline: auto;
 }
@@ -55,7 +55,7 @@
   flex: 1;
   display: grid;
   place-items: center;
-  aspect-ratio: 1.04;
+  aspect-ratio: 1.1;
   min-width: 0;
   padding: 3px;
   cursor: pointer;
@@ -84,10 +84,16 @@
   color: #eeeef2;
 }
 .seat .chair {
+  position: relative;
   width: 100%;
   height: 100%;
   font: 500 12px var(--font-sans);
-  box-shadow: inset 0 -2px 0 #090a0e75;
+  box-shadow:
+    inset 0 -3px 0 #090a0e55,
+    inset 0 2px 3px #ffffff0f;
+  transition:
+    border-color 140ms,
+    background-color 140ms;
 }
 .chair[data-kind="premium"] {
   color: #ffd8a5;
@@ -105,14 +111,40 @@
   background: var(--color-flame);
   border-color: #ff946d;
   color: #170b05;
-  box-shadow: 0 0 14px #ff704033;
+  box-shadow: 0 0 14px #ff70404d;
+  font-weight: 700;
+}
+.seat[aria-current="true"] .chair {
+  outline: 1px solid #ffe0cf;
+  outline-offset: 1px;
+}
+.tick {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  padding: 1px;
+  background: #fff1df;
+  border-radius: 50%;
 }
 .seat:not([aria-disabled="true"]):is(:hover, :focus-visible) .chair {
   border-color: white;
   filter: brightness(1.25);
 }
-@media (pointer: coarse) {
+@media (width < 64rem) and (height >= 32rem) {
+  .seat {
+    scroll-margin-top: calc(var(--viewer-height) + var(--total-height) + 12px);
+  }
+}
+@media (width >= 64rem) and (height < 50rem) {
+  .screen {
+    height: 64px;
+  }
+  .seat {
+    max-height: 37px;
+  }
+}
+@media (pointer: coarse) and (width < 64rem) {
   .row {
-    min-width: 744px;
+    min-width: 686px;
   }
 }

@@ -1,6 +1,6 @@
 # VYRA
 
-VYRA is a browser-based 3D project starting with a virtual cinema. Choose **Enter Cinema 3D** to select seats for a mock screening and compare simulated ticket prices. Selecting a seat opens a live 3D view at seated eye height. Choose **Full view** to expand it. Use the seat menu to compare selected seats or switch to **Overview**. **Seat map** returns to the map with your selection intact.
+VYRA is a browser-based 3D project starting with a virtual cinema. Choose **Enter Cinema 3D** to select seats for a mock screening and compare simulated ticket prices. The preview starts in overview and moves to seated eye height when you select a seat. Choose a ticket row to compare views. Use the expand icon for a full-screen view with direct seat and **Overview** controls. **Seat map** or Escape returns with your selection intact.
 
 ## Run locally
 

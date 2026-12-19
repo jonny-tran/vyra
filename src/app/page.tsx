@@ -1,4 +1,5 @@
-﻿import { ArrowDown, ArrowUp, Play } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowUp, Play } from "lucide-react";
 import { Brand, CinemaPreview, Features, Header } from "./landing";
 
 export default function Home() {
@@ -24,13 +25,14 @@ export default function Home() {
               Step inside VYRA, a virtual movie theater designed to bring the
               big screen closer.
             </p>
-            <a
-              href="#cinema"
+            <Link
+              href="/cinema"
+              prefetch={false}
               className="mt-9 inline-flex items-center gap-3 rounded-full bg-flame px-7 py-4 font-semibold text-black hover:bg-orange-300"
             >
               <Play size={17} fill="currentColor" aria-hidden="true" />
-              Preview Cinema 3D
-            </a>
+              Enter Cinema 3D
+            </Link>
           </div>
           <div className="wrap absolute inset-x-0 bottom-9 flex items-center justify-between font-mono text-[11px] tracking-[.16em] text-zinc-300 uppercase">
             <a href="#about" className="flex items-center gap-3">

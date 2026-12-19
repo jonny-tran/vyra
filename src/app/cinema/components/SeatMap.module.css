@@ -1,0 +1,118 @@
+.screen {
+  position: relative;
+  height: 82px;
+  padding-top: 32px;
+  background: radial-gradient(
+    ellipse 50% 82% at 50% 14%,
+    #ff662329,
+    transparent
+  );
+  text-align: center;
+  font: 11px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.38em;
+  color: #ffcca9;
+}
+.screen svg {
+  position: absolute;
+  inset: 0 8%;
+  width: 84%;
+  height: 42px;
+  color: #ffac79;
+  filter: drop-shadow(0 2px 6px #ff5915b0);
+}
+.scroll {
+  overflow-x: auto;
+  scrollbar-color: #494951 transparent;
+  scrollbar-width: thin;
+  scroll-padding-inline: 30px;
+  padding-block: 5px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  min-width: 626px;
+  max-width: 810px;
+  margin-inline: auto;
+}
+.rowLabel {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  width: 24px;
+  text-align: center;
+  font: 13px var(--font-mono);
+  color: #a1a1ac;
+  background: #08090d;
+  align-self: stretch;
+  align-content: center;
+}
+.rowLabel:last-child {
+  left: auto;
+  right: 0;
+}
+.seat {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.04;
+  min-width: 0;
+  padding: 3px;
+  cursor: pointer;
+  border-radius: 9px;
+  scroll-margin-block: 100px;
+}
+.seat[data-aisle] {
+  margin-left: 5%;
+}
+.seat[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.seat:focus-visible {
+  outline-offset: -2px;
+  outline-width: 2px;
+}
+.chair {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 17px;
+  border-radius: 28% 28% 17% 17%;
+  border: 1px solid #666978;
+  border-bottom-width: 3px;
+  background: #30323e;
+  color: #eeeef2;
+}
+.seat .chair {
+  width: 100%;
+  height: 100%;
+  font: 500 12px var(--font-sans);
+  box-shadow: inset 0 -2px 0 #090a0e75;
+}
+.chair[data-kind="premium"] {
+  color: #ffd8a5;
+  background: #3b291e;
+  border-color: #c7955e;
+  border-bottom-style: double;
+  border-bottom-width: 5px;
+}
+.chair[data-kind="occupied"] {
+  color: #92949f;
+  background: #17181f;
+  border-color: #282a32;
+}
+.chair[data-kind="selected"] {
+  background: var(--color-flame);
+  border-color: #ff946d;
+  color: #170b05;
+  box-shadow: 0 0 14px #ff704033;
+}
+.seat:not([aria-disabled="true"]):is(:hover, :focus-visible) .chair {
+  border-color: white;
+  filter: brightness(1.25);
+}
+@media (pointer: coarse) {
+  .row {
+    min-width: 744px;
+  }
+}

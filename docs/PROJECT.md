@@ -10,7 +10,7 @@ VYRA is a learning project for modern web 3D and AI-assisted engineering. The fi
 4. Select a seat and inspect its information.
 5. Move smoothly to that seat’s viewpoint and see the screen.
 
-Seat selection represents a viewing choice only. The exact seat information fields remain open. See the [roadmap](ROADMAP.md) for implementation status.
+Seat selection represents a viewing choice only. The prototype will show a mock screening, availability, individual prices, ticket count and a simulated total. No ticket is held or sold. See the [roadmap](ROADMAP.md) for implementation status.
 
 ## Design and engineering goals
 

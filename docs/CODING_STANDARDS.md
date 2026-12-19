@@ -19,6 +19,6 @@ These conventions guide future changes. See [architecture](ARCHITECTURE.md) for 
 
 - Use stable seat IDs for selection, information and camera views. Avoid copying the same selection into multiple stores.
 - Clean up controls, listeners and owned graphics resources on unmount. Profile repeated seats and frame updates before optimizing.
-- When testing tools are introduced, cover seat mapping and camera targets with unit tests and the end-to-end viewing journey in a browser.
+- Extend the Node seat tests when mapping or selection changes. Cover camera targets as they are added and verify the complete viewing journey in a browser.
 
 Keep reviews focused on the requested behavior. Update the guide that owns a changed fact and link to it elsewhere.

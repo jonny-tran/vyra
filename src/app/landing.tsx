@@ -1,9 +1,10 @@
-﻿import { ArrowUpRight, Armchair, Monitor, Sun } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Armchair, Monitor, Sun } from "lucide-react";
 
-export function Brand() {
+export function Brand({ href = "#home" }: { href?: string }) {
   return (
-    <a
-      href="#home"
+    <Link
+      href={href}
       aria-label="VYRA home"
       className="flex items-center gap-2 text-2xl font-bold tracking-[.16em]"
     >
@@ -18,7 +19,7 @@ export function Brand() {
         <path d="M0 1h8l9 16 9-16h8L17 30zM12 1h10l-5 9z" />
       </svg>
       VYRA
-    </a>
+    </Link>
   );
 }
 
@@ -37,12 +38,13 @@ export function Header() {
           <span className="sm:hidden"> Preview</span>
         </a>
       </nav>
-      <a
+      <Link
+        prefetch={false}
         className="hidden items-center gap-3 rounded-full border border-white/35 px-5 py-3 text-sm md:flex"
-        href="#cinema"
+        href="/cinema"
       >
-        View preview <ArrowUpRight size={16} />
-      </a>
+        Enter Cinema 3D <ArrowUpRight size={16} />
+      </Link>
     </header>
   );
 }
@@ -127,6 +129,13 @@ export function CinemaPreview() {
             </label>
           ))}
         </fieldset>
+        <Link
+          href="/cinema"
+          prefetch={false}
+          className="mx-auto mt-5 flex w-fit items-center gap-3 rounded-full bg-flame px-6 py-3 font-semibold text-black hover:bg-orange-300"
+        >
+          Enter Cinema 3D <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

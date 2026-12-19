@@ -1,3 +1,24 @@
+# VYRA agent guide
+
+VYRA is a browser-based 3D project. Its first MVP is a virtual cinema. Keep changes within the assigned task. Human approval is required to expand MVP scope.
+
+## Load only relevant context
+
+- Product decisions and exclusions → [Project](docs/PROJECT.md)
+- Phase and remaining work → [Roadmap](docs/ROADMAP.md)
+- File ownership, rendering and data flow → [Architecture](docs/ARCHITECTURE.md)
+- Dependencies and tooling → [Tech stack](docs/TECH_STACK.md)
+- Setup and verification → [Development](docs/DEVELOPMENT.md)
+- Implementation and review → [Coding standards](docs/CODING_STANDARDS.md)
+
+## Working agreement
+
+1. Check `git status --short --branch` and inspect affected files, including untracked work. Preserve unrelated edits. Distinguish local changes from committed behavior.
+2. Use source, configuration and the lockfile for implementation facts. Use the human-approved brief for intent. Flag discrepancies. A roadmap entry alone does not authorize implementation or installation.
+3. Follow the Next.js instructions below before coding. Use pnpm. Keep changes focused and avoid new dependencies unless needed for the task.
+4. Validate the affected behavior using the development guide. For documentation alone, check links, paths, commands and the diff. Report failures and skipped checks accurately.
+5. Update the relevant guide when facts change. Summarize changes, evidence and unresolved decisions for the next human or agent. Do not commit or push without explicit approval.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

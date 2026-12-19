@@ -1,69 +1,70 @@
-import Image from "next/image";
+﻿import { ArrowDown, ArrowUp, Play } from "lucide-react";
+import { Brand, CinemaPreview, Features, Header } from "./landing";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <div id="home">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-black focus:p-4"
+      >
+        Skip to content
+      </a>
+      <Header />
+      <main id="main">
+        <section className="hero">
+          <div className="wrap">
+            <p className="label">Immersive virtual cinema</p>
+            <h1 className="my-7 text-[clamp(3.25rem,7.7vw,8rem)] leading-[.96] font-semibold tracking-[-.07em]">
+              Cinema,
+              <br />
+              reimagined<span className="text-flame">.</span>
+            </h1>
+            <p className="max-w-[26rem] text-lg leading-relaxed text-zinc-300">
+              Step inside VYRA, a virtual movie theater designed to bring the
+              big screen closer.
+            </p>
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="#cinema"
+              className="mt-9 inline-flex items-center gap-3 rounded-full bg-flame px-7 py-4 font-semibold text-black hover:bg-orange-300"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <Play size={17} fill="currentColor" aria-hidden="true" />
+              Preview Cinema 3D
+            </a>
+          </div>
+          <div className="wrap absolute inset-x-0 bottom-9 flex items-center justify-between font-mono text-[11px] tracking-[.16em] text-zinc-300 uppercase">
+            <a href="#about" className="flex items-center gap-3">
+              <ArrowDown size={16} />
+              Scroll to explore
+            </a>
+            <span className="hidden sm:block">
+              01 &nbsp; / &nbsp; Solar Eclipse
+            </span>
+          </div>
+        </section>
+        <section
+          id="about"
+          className="wrap grid gap-7 border-y border-white/15 py-20 md:grid-cols-2"
+        >
+          <div>
+            <p className="label">About VYRA</p>
+            <h2 className="heading mt-5">Before the film begins.</h2>
+          </div>
+          <p className="self-end text-xl leading-relaxed text-zinc-300">
+            The lights dim. The room falls quiet. A wall of light opens up in
+            front of you. VYRA explores how to capture that moment in a virtual
+            theater, right in your browser.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        </section>
+        <Features />
+        <CinemaPreview />
       </main>
+      <footer className="wrap flex items-center justify-between border-t border-white/15 py-10">
+        <Brand />
+        <a href="#home" className="flex items-center gap-2 text-sm">
+          Back to top <ArrowUp size={16} />
+        </a>
+      </footer>
     </div>
   );
 }

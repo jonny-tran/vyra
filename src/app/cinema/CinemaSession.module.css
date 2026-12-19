@@ -115,6 +115,7 @@
   transition: background-color 150ms;
 }
 .expand {
+  padding-inline: 13px;
   justify-content: center;
 }
 .expand:hover,
@@ -222,7 +223,8 @@
   }
   .masthead section > :last-child {
     grid-column: 1/-1;
-    justify-content: space-between;
+    justify-content: center;
+    min-height: 32px;
   }
 }
 @media (width < 27rem) {

@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import type { Movie } from "./data/catalog";
 import type { ScreeningSeat } from "./lib/seats";
 import { Component } from "react";
 import { LoadingScene } from "./components/CinemaOverlay";
@@ -11,7 +12,7 @@ const CinemaCanvas = dynamic(() => import("./CinemaCanvas"), {
 });
 
 export class CinemaExperience extends Component<
-  { seat: ScreeningSeat | null; compact: boolean },
+  { seat: ScreeningSeat | null; compact: boolean; movie: Movie },
   { failed: boolean }
 > {
   state = { failed: false };
@@ -36,6 +37,16 @@ export class CinemaExperience extends Component<
           >
             Retry 3D
           </button>
+          {!this.props.compact && (
+            <a
+              className="underline"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={this.props.movie.trailer_url}
+            >
+              Watch trailer on YouTube
+            </a>
+          )}
         </div>
       );
     }

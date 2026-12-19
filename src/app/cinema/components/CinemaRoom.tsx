@@ -1,6 +1,5 @@
 import { AdditiveBlending } from "three";
 import { room, screen, seating, tiers } from "../cinema.config";
-import { CinemaScreen } from "./CinemaScreen";
 import { SeatPlaceholders } from "./SeatPlaceholders";
 
 type Triple = [number, number, number];
@@ -159,7 +158,6 @@ export function CinemaRoom() {
         color="#ffa56e"
         lit
       />
-      <CinemaScreen />
       <Terraces />
     </>
   );

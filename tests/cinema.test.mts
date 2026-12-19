@@ -5,7 +5,9 @@ import { seatView, viewFov } from "../src/app/cinema/lib/camera.ts";
 import { screen } from "../src/app/cinema/cinema.config.ts";
 import { nextSeatIndex } from "../src/app/cinema/lib/navigation.ts";
 import { seats } from "../src/app/cinema/cinema.config.ts";
-import { movies, screenings } from "../src/app/cinema/data/movies.ts";
+import movies from "../src/app/cinema/data/now-showing.json" with { type: "json" };
+import { isMovie, trailerId } from "../src/app/cinema/data/catalog.ts";
+import { mockScreening } from "../src/app/cinema/data/movies.ts";
 import { calculateBooking } from "../src/app/cinema/lib/booking.ts";
 import { findSeat, getScreeningSeats } from "../src/app/cinema/lib/seats.ts";
 import {
@@ -14,14 +16,32 @@ import {
   type SelectionState,
 } from "../src/app/cinema/lib/selection.ts";
 
-const screening = screenings[0];
+const screening = mockScreening(movies[0].id);
 const toggle = (state: SelectionState, seatId: string) =>
   selectionReducer(state, { type: "toggle", seatId });
 const summary = (state: SelectionState) =>
   calculateBooking(getScreeningSeats(screening, state.selectedSeatIds));
 
+test("the movie catalogue contains ten distinct films with trusted media URLs", () => {
+  assert.equal(movies.length, 10);
+  assert.equal(new Set(movies.map((movie) => movie.id)).size, 10);
+  assert.equal(
+    new Set(movies.map((movie) => trailerId(movie.trailer_url))).size,
+    10,
+  );
+  for (const movie of movies) assert.ok(isMovie(movie));
+  for (const trailer_url of [
+    "javascript:alert(1)",
+    "https://example.com/watch?v=abcdefghijk",
+    movies[0].trailer_url + "&autoplay=1",
+  ]) {
+    assert.ok(!isMovie({ ...movies[0], trailer_url }));
+  }
+  assert.ok(!isMovie({ ...movies[0], poster_url: "data:image/svg+xml,xxx" }));
+});
+
 test("the screening references a movie and valid, unique occupied seats", () => {
-  assert.equal(initialSelection().screeningId, screening.id);
+  assert.equal(initialSelection(screening).screening.movieId, movies[0].id);
   assert.ok(movies.some((movie) => movie.id === screening.movieId));
   assert.ok(screening.occupiedSeatIds.length > 0);
   assert.equal(
@@ -48,7 +68,7 @@ test("map order and world anchors match all 160 rendered seats", () => {
 });
 
 test("occupied and unknown seats cannot be toggled or previewed", () => {
-  const state = toggle(initialSelection(), "E6");
+  const state = toggle(initialSelection(screening), "E6");
   for (const seatId of [...screening.occupiedSeatIds, "X99"]) {
     assert.equal(toggle(state, seatId), state);
     assert.equal(selectionReducer(state, { type: "preview", seatId }), state);
@@ -57,18 +77,14 @@ test("occupied and unknown seats cannot be toggled or previewed", () => {
     selectionReducer(state, { type: "preview", seatId: "E7" }),
     state,
   );
-  assert.equal(
-    selectionReducer(state, { type: "screening", screeningId: "unknown" }),
-    state,
-  );
-  assert.equal(
-    selectionReducer(state, { type: "screening", screeningId: screening.id }),
-    state,
-  );
+  const other = initialSelection(mockScreening(movies[1].id));
+  assert.notEqual(other.screening.movieId, state.screening.movieId);
+  assert.deepEqual(other.selectedSeatIds, []);
+  assert.equal(other.previewSeatId, null);
 });
 
 test("preview follows selection order, manual changes, and deselection", () => {
-  const first = toggle(initialSelection(), "E6");
+  const first = toggle(initialSelection(screening), "E6");
   const second = toggle(first, "A1");
   const third = toggle(second, "E7");
   assert.deepEqual(first.selectedSeatIds, ["E6"]);
@@ -79,7 +95,7 @@ test("preview follows selection order, manual changes, and deselection", () => {
   assert.equal(fallback.previewSeatId, "E7");
   const last = toggle(fallback, "A1");
   assert.equal(last.previewSeatId, "E7");
-  assert.deepEqual(toggle(last, "E7"), initialSelection());
+  assert.deepEqual(toggle(last, "E7"), initialSelection(screening));
 });
 
 test("only seats 5–12 of E–H are premium", () => {
@@ -91,7 +107,7 @@ test("only seats 5–12 of E–H are premium", () => {
 });
 
 test("mixed tickets, removal and an empty selection use whole VND", () => {
-  const selected = toggle(toggle(initialSelection(), "A1"), "E6");
+  const selected = toggle(toggle(initialSelection(screening), "A1"), "E6");
   assert.deepEqual(summary(selected), {
     tickets: [
       { seatId: "A1", priceCategory: "standard", price: 90000 },

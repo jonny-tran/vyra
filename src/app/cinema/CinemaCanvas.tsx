@@ -4,6 +4,9 @@ import { overview } from "./cinema.config";
 import { CameraRig, type ViewControls } from "./components/CameraRig";
 import type { ScreeningSeat } from "./lib/seats";
 import { CinemaOverlay, LoadingScene } from "./components/CinemaOverlay";
+import type { Movie } from "./data/catalog";
+import { CinemaScreen } from "./components/CinemaScreen";
+import { TrailerControls } from "./components/TrailerControls";
 import { CinemaRoom } from "./components/CinemaRoom";
 import { CinemaLighting } from "./components/CinemaLighting";
 
@@ -18,20 +21,23 @@ export default function CinemaCanvas({
   onContextLost,
   seat,
   compact,
+  movie,
 }: {
+  movie: Movie;
   seat: ScreeningSeat | null;
   compact: boolean;
   onContextLost: () => void;
 }) {
   const controls = useRef<ViewControls>(null);
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
+  const [screen, setScreen] = useState<HTMLDivElement | null>(null);
   const [ready, setReady] = useState(false);
   return (
     <>
       <Canvas
         role="region"
         tabIndex={0}
-        className="focus-visible:-outline-offset-4"
+        className="isolate focus-visible:-outline-offset-4"
         aria-label={
           seat
             ? `View from seat ${seat.id}. Drag or use arrow keys to look around.`
@@ -76,6 +82,7 @@ export default function CinemaCanvas({
         <Suspense fallback={null}>
           <CinemaLighting />
           <CinemaRoom />
+          <CinemaScreen movie={movie} onScreen={setScreen} />
           <CameraRig seat={seat} ref={controls} />
           <SceneReady setReady={setReady} />
         </Suspense>
@@ -85,6 +92,9 @@ export default function CinemaCanvas({
       ) : (
         !compact && (
           <CinemaOverlay
+            playback={
+              screen && <TrailerControls screen={screen} movie={movie} />
+            }
             seated={!!seat}
             onReset={() => controls.current?.reset()}
           />

@@ -5,7 +5,9 @@ import { formatPrice } from "../lib/format";
 import type { ScreeningSeat } from "../lib/seats";
 import styles from "../CinemaSession.module.css";
 
+import type { Movie } from "../data/catalog";
 type LiveViewProps = {
+  movie: Movie;
   expanded: boolean;
   onExpand: (value: boolean) => void;
   seat: ScreeningSeat | null;
@@ -15,6 +17,7 @@ type LiveViewProps = {
 };
 
 export function LiveView({
+  movie,
   expanded,
   onExpand,
   seat,
@@ -56,9 +59,11 @@ export function LiveView({
             onClick={resize}
             className={styles.expand}
             aria-label={
-              expanded ? "Back to seat map" : `Expand 3D view: ${label}`
+              expanded
+                ? "Back to seat map"
+                : `Expand 3D view: ${label}, watch trailer`
             }
-            title={expanded ? "Back to seat map (Esc)" : "Expand 3D view"}
+            title={expanded ? "Back to seat map (Esc)" : "Watch trailer in 3D"}
             aria-expanded={expanded}
           >
             {expanded ? (
@@ -67,7 +72,11 @@ export function LiveView({
                 Seat map
               </>
             ) : (
-              <Expand size={18} aria-hidden="true" />
+              <>
+                {" "}
+                <Expand size={16} aria-hidden="true" />
+                Trailer
+              </>
             )}
           </button>
           {expanded && ids.length > 0 ? (
@@ -96,7 +105,7 @@ export function LiveView({
             </span>
           )}
         </div>
-        <CinemaExperience seat={active} compact={!expanded} />
+        <CinemaExperience movie={movie} seat={active} compact={!expanded} />
       </div>
       {!expanded && (
         <div className={styles.mobileTotal}>

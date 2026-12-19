@@ -3,25 +3,25 @@
 import { useState } from "react";
 import { Brand } from "../landing";
 import { useSeatSelection } from "./hooks/useSeatSelection";
-import { MovieSelector } from "./components/MovieSelector";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import type { Movie } from "./data/catalog";
+import { Poster } from "./components/Poster";
 import { BookingSummary } from "./components/BookingSummary";
 import { SeatMap } from "./components/SeatMap";
 import { LiveView } from "./components/LiveView";
 import styles from "./CinemaSession.module.css";
 
-export function CinemaSession() {
+export function CinemaSession({ movie }: { movie: Movie }) {
   const [expanded, setExpanded] = useState(false);
   const {
-    movie,
-    screening,
     seats,
     booking,
-    selectScreening,
     toggleSeat,
     previewSeat,
     previewSeatById,
     selectedSeatIds,
-  } = useSeatSelection();
+  } = useSeatSelection(movie.id);
 
   return (
     <main className={styles.session}>
@@ -31,11 +31,35 @@ export function CinemaSession() {
       >
         <div className={styles.masthead}>
           <Brand href="/" back />
-          <MovieSelector
-            movie={movie}
-            screening={screening}
-            onSelect={selectScreening}
-          />
+          <section
+            aria-label="Screening"
+            className="flex min-w-0 flex-1 items-center justify-between gap-4"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="relative h-16 w-11 shrink-0 overflow-hidden rounded-md">
+                <Poster movie={movie} />
+              </div>
+              <div>
+                <h2
+                  lang="vi"
+                  className="line-clamp-2 text-sm font-semibold tracking-tight sm:text-lg"
+                >
+                  {movie.title}
+                </h2>
+                <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
+                  {movie.rating} · {movie.duration_minutes} min ·{" "}
+                  <span lang="vi">{movie.genre.split(",")[0]}</span>
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/cinema"
+              className="flex min-h-11 shrink-0 items-center gap-2 text-sm text-zinc-200"
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+              Now showing
+            </Link>
+          </section>
         </div>
       </header>
       <div className={styles.layout}>
@@ -57,6 +81,7 @@ export function CinemaSession() {
         </div>
         <div className={styles.sidebar}>
           <LiveView
+            movie={movie}
             expanded={expanded}
             onExpand={setExpanded}
             seat={previewSeat}

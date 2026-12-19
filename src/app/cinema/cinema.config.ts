@@ -1,6 +1,6 @@
 // One world unit is one meter. The screen faces +Z and the aisle follows X = 0.
 export const room = { width: 20, height: 10, depth: 26 };
-export const screen = { width: 14, height: 14 * (1300 / 2400), y: 5, z: -12 };
+export const screen = { width: 14, height: 14 * (9 / 16), y: 5, z: -12 };
 export const seating = {
   rows: 10,
   columns: 16,

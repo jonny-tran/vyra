@@ -1,35 +1,12 @@
-export type Movie = {
-  id: string;
-  title: string;
-  durationMinutes: number;
-  genre: string;
-  artwork: string;
-};
-
 export type Screening = {
-  id: string;
   movieId: string;
-  auditorium: string;
-  startsAt: string;
   occupiedSeatIds: readonly string[];
 };
 
-export const movies: readonly Movie[] = [
-  {
-    id: "solar-eclipse",
-    title: "Solar Eclipse",
-    durationMinutes: 128,
-    genre: "Science fiction",
-    artwork: "/eclipse.jpg",
-  },
-];
-
-export const screenings: readonly Screening[] = [
-  {
-    id: "solar-eclipse-01",
-    movieId: "solar-eclipse",
-    auditorium: "VYRA Cinema 01",
-    startsAt: "2027-01-16T19:30:00+07:00",
+// Each film starts a separate simulation with the same sample occupancy.
+export function mockScreening(movieId: string): Screening {
+  return {
+    movieId,
     occupiedSeatIds: [
       "A3",
       "A4",
@@ -58,5 +35,5 @@ export const screenings: readonly Screening[] = [
       "J14",
       "J15",
     ],
-  },
-];
+  };
+}
